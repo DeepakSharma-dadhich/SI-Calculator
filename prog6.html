@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Interest Calculator</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f8f8f8;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 400px;
+    margin: 100px auto;
+    background: #fff;
+    padding: 32px;
+    border-radius: 12px;
+    box-shadow: 0 6px 24px rgba(26,188,156,0.08);
+    text-align: center;
+}
+
+h2 {
+    color: #1abc9c;
+    margin-bottom: 18px;
+}
+
+form input, form button {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    font-size: 1rem;
+    border-radius: 6px;
+    border: 1px solid #1abc9c11;
+}
+
+form button {
+    background: #1abc9c;
+    color: #fff;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+form button:hover {
+    background: #159c86;
+}
+
+#result {
+    margin-top: 22px;
+    font-size: 1.08rem;
+}
+
+</style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Simple Interest Calculator</h2>
+        <form id="siForm">
+            <input type="number" id="principal" placeholder="Principal Amount" min="0" required>
+            <input type="number" id="rate" placeholder="Interest Rate (%)" min="0" required>
+            <input type="number" id="time" placeholder="Time (years)" min="0" required>
+            <button type="submit">Calculate</button>
+        </form>
+
+        <div id="result"></div>
+    </div>
+
+
+<script>
+
+// SIMPLE INTEREST FUNCTION
+
+function calculateInterest(principal, rate, time) {
+    return (principal * rate * time) / 100;
+}
+
+
+// DISPLAY RESULT FUNCTION
+
+function displayResult(element, principal, rate, time, interest) {
+    element.innerHTML = `
+        <p>
+            For a principal of <strong>₹${principal}</strong>,<br>
+            at <strong>${rate}%</strong> per annum<br>
+            for <strong>${time}</strong> year(s),<br>
+            the <strong>Simple Interest</strong> is 
+            <span style="color:#1abc9c;">₹${interest.toFixed(2)}</span>
+        </p>
+    `;
+}
+
+
+document.getElementById('siForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const principal = Number(document.getElementById('principal').value);
+    const rate = Number(document.getElementById('rate').value);
+    const time = Number(document.getElementById('time').value);
+
+    const interest = calculateInterest(principal, rate, time);
+
+    displayResult(document.getElementById('result'), principal, rate, time, interest);
+});
+</script>
+
+</body>
+</html>
